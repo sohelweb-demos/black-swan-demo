@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Swan Unisex Salon — Kurla West, Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --card: #161616;
+    --gold: #c9a96e;
+    --gold-light: #e8c98a;
+    --cream: #f5f0e8;
+    --muted: #888;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 40px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(201,169,110,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,169,110,0.05) 0%, transparent 50%);
+  }
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0; right: 45%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.3), transparent);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 90px);
+    line-height: 1.0;
+    font-weight: 300;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.3);
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; right: 80px; bottom: 80px;
+    display: flex; gap: 48px;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .marquee {
+    display: flex; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--black); opacity: 0.4; }
+
+  /* ABOUT */
+  .section { padding: 100px 40px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .about-text p {
+    color: rgba(245,240,232,0.65);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .about-card {
+    background: var(--card);
+    padding: 32px 24px;
+    border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.3s;
+  }
+  .about-card:hover { border-color: rgba(201,169,110,0.4); }
+  .about-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--gold);
+  }
+  .about-card-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--deep); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 60px;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .service-card {
+    background: var(--card);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #1a1a1a; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .service-price {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* OFFERS */
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .offer-card {
+    background: var(--card);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .offer-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .offer-badge {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: fit-content;
+    margin-top: 4px;
+  }
+  .offer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .offer-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* REVIEWS */
+  .reviews { background: var(--deep); }
+  .rating-hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 60px 0 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-stars { font-size: 22px; color: var(--gold); margin-bottom: 4px; }
+  .rating-count { font-size: 13px; color: var(--muted); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .review-card {
+    background: var(--card);
+    border: 1px solid rgba(201,169,110,0.08);
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,169,110,0.3); }
+  .review-stars { color: var(--gold); font-size: 13px; margin-bottom: 14px; }
+  .review-text {
+    font-size: 14px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .review-author { font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+  .review-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .team-card {
+    background: var(--card);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid rgba(201,169,110,0.08);
+    transition: all 0.3s;
+  }
+  .team-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-4px); }
+  .team-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), rgba(201,169,110,0.3));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--black);
+    margin: 0 auto 16px;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .team-role { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* CONTACT */
+  .contact { background: var(--deep); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item {}
+  .contact-item-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .contact-item-value { font-size: 15px; color: var(--cream); line-height: 1.7; }
+  .contact-map {
+    background: var(--card);
+    border: 1px solid rgba(201,169,110,0.15);
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .map-icon { font-size: 32px; }
+  .map-label { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+  .map-addr { font-size: 12px; color: var(--gold); text-align: center; max-width: 220px; line-height: 1.6; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, rgba(201,169,110,0.12), rgba(201,169,110,0.03));
+    border-top: 1px solid rgba(201,169,110,0.2);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .cta-sub { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+  .cta-phone {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: block;
+    text-decoration: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-social { display: flex; gap: 20px; }
+  .footer-social a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; }
+    .section { padding: 70px 20px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .offers-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Black Swan</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:07779876544" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Kurla West's Finest Since 2016</div>
+    <h1 class="hero-title">Where Style<br>Meets <em>Elegance</em></h1>
+    <p class="hero-sub">Mumbai's most trusted unisex salon. Expert hair, skin & spa treatments for men and women — by a team that truly listens.</p>
+    <div class="hero-btns">
+      <a href="tel:07779876544" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">477</div>
+      <div class="stat-label">Reviews</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.7★</div>
+      <div class="stat-label">Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Years</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Hair Cut & Styling</span><span class="marquee-dot">◆</span>
+    <span>Hair Spa & Treatments</span><span class="marquee-dot">◆</span>
+    <span>Nanoplastia</span><span class="marquee-dot">◆</span>
+    <span>Botox Hair Treatment</span><span class="marquee-dot">◆</span>
+    <span>Skin & Facials</span><span class="marquee-dot">◆</span>
+    <span>Pedicure & Manicure</span><span class="marquee-dot">◆</span>
+    <span>Hair Colouring</span><span class="marquee-dot">◆</span>
+    <span>Hair Smoothening</span><span class="marquee-dot">◆</span>
+    <!-- repeat -->
+    <span>Hair Cut & Styling</span><span class="marquee-dot">◆</span>
+    <span>Hair Spa & Treatments</span><span class="marquee-dot">◆</span>
+    <span>Nanoplastia</span><span class="marquee-dot">◆</span>
+    <span>Botox Hair Treatment</span><span class="marquee-dot">◆</span>
+    <span>Skin & Facials</span><span class="marquee-dot">◆</span>
+    <span>Pedicure & Manicure</span><span class="marquee-dot">◆</span>
+    <span>Hair Colouring</span><span class="marquee-dot">◆</span>
+    <span>Hair Smoothening</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-label">✦ Our Story</div>
+  <h2 class="section-title">9 Years of Trust,<br><em>One Salon</em> at a Time</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Black Swan Unisex Salon has been the go-to destination for beauty and hair care in Kurla West since 2016. Founded by Hiren Sir, our salon was built on one simple belief — every client deserves honest advice, expert hands, and results they love.</p>
+      <p>We are a team of trained, passionate stylists who consult before we cut, listen before we suggest, and care about your hair as much as you do. From everyday haircuts to advanced nanoplastia treatments — we do it all, and we do it right.</p>
+      <a href="tel:07779876544" class="btn-primary" style="margin-top:12px">Call Us Today</a>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-card-num">477+</div>
+        <div class="about-card-label">Happy Clients Reviewed</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">4.7★</div>
+        <div class="about-card-label">Google Rating</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">9+</div>
+        <div class="about-card-label">Years of Experience</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">100%</div>
+        <div class="about-card-label">Trained Staff Only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="section-label">✦ What We Offer</div>
+  <h2 class="section-title">Services Built Around<br><em>Your Hair</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Hair Cut & Styling</div>
+      <div class="service-desc">Personalized cuts for men and women. We consult on what suits your face, hair type, and lifestyle — not just what's trending.</div>
+      <div class="service-price">For Men & Women</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💆</span>
+      <div class="service-name">Hair Spa Treatments</div>
+      <div class="service-desc">Deep nourishment for dry, damaged, or dull hair. Includes our special Protein Hair Spa — ₹800 with haircut & blow dry (Mon–Thu).</div>
+      <div class="service-price">From ₹800</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✨</span>
+      <div class="service-name">Nanoplastia Treatment</div>
+      <div class="service-desc">100% formaldehyde-free deep hair repair. Long-lasting smoothness, shine, and frizz control — done right by our trained team.</div>
+      <div class="service-price">₹3,999 Only</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💎</span>
+      <div class="service-name">Botox Hair Treatment</div>
+      <div class="service-desc">Repair damaged, brittle hair with our Botox treatment. Restores elasticity and gives a silky, healthy finish.</div>
+      <div class="service-price">₹3,499 Only</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌸</span>
+      <div class="service-name">Facials & Skin Care</div>
+      <div class="service-desc">Relaxing, professional facials tailored to your skin. Our beauticians explain every step — your skin is in expert hands.</div>
+      <div class="service-price">Multiple Options</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💅</span>
+      <div class="service-name">Manicure & Pedicure</div>
+      <div class="service-desc">Advance pedicure and relaxing combos available. Hygiene-first approach with quality products every time.</div>
+      <div class="service-price">Combo Offers Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="section" id="offers">
+  <div class="section-label">✦ Current Offers</div>
+  <h2 class="section-title">Special Deals<br><em>Running Now</em></h2>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-badge">Mon–Thu</div>
+      <div>
+        <div class="offer-title">Protein Hair Spa @ ₹800</div>
+        <div class="offer-desc">With Hair Cut & Blow Dry. Happy Hours: 11AM to 3PM. Best value for deep hair care — limited to weekday slots only.</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Free</div>
+      <div>
+        <div class="offer-title">Free Haircut for Senior Citizens</div>
+        <div class="offer-desc">Monday to Friday. Plus 10% OFF on all services. Our way of giving back to the community that built us.</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Combo</div>
+      <div>
+        <div class="offer-title">Shampoo + Mask → Free Hair Spa</div>
+        <div class="offer-desc">Buy Shampoo + Mask and get a free Hair Spa. Or swap for a Leave-in Cream or Serum. Limited time offer.</div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Deal</div>
+      <div>
+        <div class="offer-title">Advance Pedicure + Manicure Combo</div>
+        <div class="offer-desc">Special combo pricing on advance pedicure and relaxing pedicure + manicure. Ask our team for current combo price.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="background: var(--deep);">
+  <div class="section-label">✦ Our Team</div>
+  <h2 class="section-title">The People Behind<br><em>Every Great Look</em></h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">H</div>
+      <div class="team-name">Hiren Sir</div>
+      <div class="team-role">Founder & Director</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">S</div>
+      <div class="team-name">Sufiyan</div>
+      <div class="team-role">Senior Hair Stylist</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">M</div>
+      <div class="team-name">Mamta</div>
+      <div class="team-role">Skin & Hair Expert</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Affan</div>
+      <div class="team-role">Hair Styling Specialist</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews" id="reviews">
+  <div class="section-label">✦ Client Love</div>
+  <h2 class="section-title">What Our Clients<br><em>Say About Us</em></h2>
+  <div class="rating-hero">
+    <div class="rating-big">4.7</div>
+    <div>
+      <div class="rating-stars">★★★★★</div>
+      <div style="font-size:15px; margin-bottom:4px;">Rated Excellent on Google</div>
+      <div class="rating-count">Based on 477 verified reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Every single time the results are just perfect. The staff is extremely polite, professional, and makes you feel comfortable throughout."</div>
+      <div class="review-author">Samruddhi Gaikwad</div>
+      <div class="review-date">1 month ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"10 years of amazing service. Particularly for hair coloring, hair spa and haircuts. My experience has always been wonderful."</div>
+      <div class="review-author">Priyanka Sonar</div>
+      <div class="review-date">1 month ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"One of the best and most trustworthy salons. They consult based on your hair requirements and have a very friendly and helpful team."</div>
+      <div class="review-author">Aditi Sawant</div>
+      <div class="review-date">1 month ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Mamta was very professional — she communicated and explained everything. I felt so relaxed and really enjoyed my facial. My skin felt great."</div>
+      <div class="review-author">Bhagyashree Amne</div>
+      <div class="review-date">2 years ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Owner is very humble and staff is experienced. Salon is well maintained. I did my nanoplastia treatment — love my hair. Thank you team!"</div>
+      <div class="review-author">Afreen Shaikh</div>
+      <div class="review-date">1 month ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Favourite salon ever. I always get my haircut from here. Never disappointed."</div>
+      <div class="review-author">bananaseok</div>
+      <div class="review-date">1 month ago</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2 class="cta-title">Ready for Your<br><em>Best Look Yet?</em></h2>
+  <p class="cta-sub">Walk in or call ahead — we're open 7 days a week till 9 PM</p>
+  <a href="tel:07779876544" class="cta-phone">📞 077798 76544</a>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a href="tel:07779876544" class="btn-primary">Call to Book</a>
+    <a href="https://www.instagram.com/blackswanunisexsalon" target="_blank" class="btn-outline">Follow on Instagram</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-label">✦ Find Us</div>
+  <h2 class="section-title">Visit <em>Black Swan</em><br>Kurla West</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-label">Address</div>
+        <div class="contact-item-value">Chotta Gol Building, New Mill Rd,<br>Chhadva Nagar, Kurla West,<br>Mumbai, Maharashtra 400070</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Phone</div>
+        <div class="contact-item-value"><a href="tel:07779876544" style="color:var(--gold); text-decoration:none;">077798 76544</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Hours</div>
+        <div class="contact-item-value">Open Daily · 11AM – 9PM<br><span style="color:var(--gold); font-size:13px;">Happy Hours Mon–Thu: 11AM–3PM</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Instagram</div>
+        <div class="contact-item-value"><a href="https://www.instagram.com/blackswanunisexsalon" target="_blank" style="color:var(--gold); text-decoration:none;">@blackswanunisexsalon</a></div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <div class="map-icon">📍</div>
+      <div class="map-label">Kurla West, Mumbai</div>
+      <div class="map-addr">Chotta Gol Building, New Mill Rd, Chhadva Nagar, Kurla West — 400070</div>
+      <a href="https://maps.google.com/?q=Black+Swan+Salon+Kurla+West+Mumbai" target="_blank" class="btn-outline" style="margin-top:16px; font-size:11px; padding:10px 20px;">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Black Swan</div>
+  <div class="footer-copy">© 2025 Black Swan Unisex Salon, Kurla West</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/blackswanunisexsalon" target="_blank">Instagram</a>
+    <a href="tel:07779876544">Call</a>
+  </div>
+</footer>
+
+</body>
+</html>
